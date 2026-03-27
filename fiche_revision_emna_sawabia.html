@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de révision – Emna DRAME – Sawabia Éducation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #fdf0f7;
+  --paper:     #ffffff;
+  --teal:      #3d9090;
+  --teal-dark: #2d7070;
+  --teal-light:#e8f5f5;
+  --green:     #4aaa6a;
+  --green-light:#e8f7ee;
+  --pink:      #e87aaa;
+  --pink-light:#fde8f3;
+  --text:      #2a3a3a;
+  --muted:     #7a9898;
+  --border:    #c8e0e0;
+  --line:      #e0eeee;
+  --grad: linear-gradient(135deg, #4aaa6a 0%, #3d9090 50%, #3d78b0 100%);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.7;
+  padding: 2rem 1rem 5rem;
+}
+.page { max-width: 800px; margin: 0 auto; }
+
+/* BRAND BAR */
+.brand-bar {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 0.85rem 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(61,144,144,0.08);
+  flex-wrap: wrap;
+}
+.brand-left { display: flex; align-items: center; gap: 0.8rem; }
+.logo-circle {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0;
+}
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 600;
+  background: var(--grad);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.brand-right { text-align: right; font-size: 0.82rem; color: var(--muted); }
+.brand-right strong { color: var(--teal-dark); }
+
+/* HEADER */
+.main-header {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(61,144,144,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.main-header .label {
+  font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--teal); font-weight: 700; margin-bottom: 0.3rem;
+}
+.main-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem; color: var(--teal-dark); line-height: 1.1;
+}
+.main-header .meta { text-align: right; font-size: 0.82rem; color: var(--muted); }
+.score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; color: var(--pink); font-style: normal; display: block; margin-top: 0.2rem;
+}
+
+/* INTRO */
+.intro {
+  background: var(--teal-light);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 10px 10px 0;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.93rem;
+}
+.intro strong { color: var(--teal-dark); }
+
+/* SECTION TITLE */
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--teal-dark);
+  border-bottom: 1.5px solid var(--border);
+  padding-bottom: 0.3rem;
+  margin: 2rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.section-title .num {
+  background: var(--grad);
+  color: #fff;
+  font-size: 0.78rem;
+  width: 1.6rem; height: 1.6rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* CARD */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(61,144,144,0.06);
+  animation: fadeUp 0.25s ease both;
+}
+@keyframes fadeUp { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+.card-head {
+  padding: 0.6rem 1.1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 700; font-size: 0.82rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+.card-head.err   { background: var(--pink-light);   color: #b04070; }
+.card-head.ok    { background: var(--green-light);  color: #2d7a4a; }
+.card-head.tip   { background: var(--teal-light);   color: var(--teal-dark); }
+.card-head.amber { background: #fff8ee; color: #a06010; }
+
+.card-body { padding: 0.9rem 1.1rem; }
+.card-body p + p { margin-top: 0.45rem; }
+
+/* DIFF */
+.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 0.6rem; }
+.diff-box { border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.88rem; }
+.diff-box .dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.3rem; }
+.diff-box.wrong { background: var(--pink-light); border: 1px solid #f0b8d8; }
+.diff-box.wrong .dt { color: #b04070; }
+.diff-box.right { background: var(--green-light); border: 1px solid #b0dfc0; }
+.diff-box.right .dt { color: #2d7a4a; }
+@media(max-width:540px){ .diff{ grid-template-columns:1fr; } }
+
+/* RULE */
+.rule {
+  background: var(--teal-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.88rem;
+  color: var(--teal-dark);
+}
+.rule strong { color: var(--teal-dark); }
+
+/* WARN / TIP */
+.warn {
+  background: var(--pink-light); border: 1px solid #f0b8d8;
+  border-radius: 8px; padding: 0.6rem 0.9rem; margin: 0.6rem 0;
+  font-size: 0.88rem; color: #8a2050; display: flex; gap: 0.5rem;
+}
+.warn::before { content:'⚠️'; flex-shrink:0; }
+.tipbox {
+  background: var(--teal-light); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.6rem 0.9rem; margin: 0.6rem 0;
+  font-size: 0.88rem; color: var(--teal-dark); display: flex; gap: 0.5rem;
+}
+.tipbox::before { content:'💡'; flex-shrink:0; }
+
+/* CHECKLIST */
+.checklist { list-style: none; }
+.checklist li { padding: 0.3rem 0 0.3rem 1.8rem; position: relative; font-size: 0.9rem; }
+.checklist li::before { content:'☐'; position:absolute; left:0; color:var(--teal); font-size:1.1rem; top:0.2rem; }
+
+/* FOOTER */
+footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+
+/* ── VECTEUR : flèche au-dessus ── */
+.vec {
+  display: inline-block;
+  position: relative;
+  padding-top: 0.55em;
+  font-style: normal;
+}
+.vec::before {
+  content: '';
+  position: absolute;
+  top: 0.05em;
+  left: 0;
+  right: 0;
+  height: 0.45em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8' preserveAspectRatio='none'%3E%3Cline x1='0' y1='5' x2='17' y2='5' stroke='currentColor' stroke-width='1.4'/%3E%3Cpolygon points='13%2C2 20%2C5 13%2C8' fill='currentColor'/%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+@media print {
+  body { background: white; padding: 0; font-size: 12px; }
+  :root { --bg:#fff;--paper:#fff;--teal:#2d7070;--teal-dark:#1a5050;--teal-light:#e8f5f5;--green:#3a8050;--green-light:#e8f7ee;--pink:#c06090;--pink-light:#fde8f3;--border:#bdd;--line:#dee;--text:#111;--muted:#555; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- BRAND -->
+  <div class="brand-bar">
+    <div class="brand-left">
+      <div class="logo-circle">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <path d="M40 58 C40 58 28 52 28 40 C28 30 34 24 40 24 C46 24 52 30 52 40 C52 52 40 58 40 58Z" stroke="#3d9090" stroke-width="2.5" fill="none"/>
+          <ellipse cx="36" cy="34" rx="7" ry="8" stroke="#4aaa6a" stroke-width="2" fill="none"/>
+          <ellipse cx="44" cy="34" rx="7" ry="8" stroke="#4aaa6a" stroke-width="2" fill="none"/>
+          <line x1="40" y1="32" x2="40" y2="58" stroke="#3d9090" stroke-width="2"/>
+          <path d="M34 56 Q40 60 46 56" stroke="#3d9090" stroke-width="2" fill="none"/>
+          <rect x="33" y="60" width="14" height="8" rx="2" stroke="#3d78b0" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Sawabia Éducation</div>
+        <div class="brand-sub">Orthopédagogie · Sarah Maâzouzi</div>
+      </div>
+    </div>
+    <div class="brand-right">
+      <strong>Emna DRAME</strong><br>
+      2<sup>nde</sup> 2 · Contrôle du 12/03/2026
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="main-header">
+    <div>
+      <div class="label">Fiche de révision personnalisée</div>
+      <h1>Ce que tu dois retravailler, Emna</h1>
+    </div>
+    <div class="meta">
+      Contrôle du 12/03/26<br>
+      Classe : 2<sup>nde</sup> 2<br>
+      <span class="score">13,75 / 40</span>
+    </div>
+  </div>
+
+  <div class="intro">
+    <strong>Le message de ta prof :</strong> Tu as globalement compris les notions. Mais en maths, <strong>la rédaction compte autant que le résultat</strong>. Cette fiche te montre exactement quoi écrire et dans quel ordre — pour chaque type d'exercice.
+  </div>
+
+  <!-- PARTIE I -->
+  <div class="section-title"><span class="num">I</span> Développer et réduire – rédaction attendue</div>
+
+  <div class="card">
+    <div class="card-head err">❌ Erreur sur A — développement incomplet</div>
+    <div class="card-body">
+      <p>Tu as développé partiellement et tu n'as pas regroupé les termes jusqu'au bout.</p>
+      <div class="diff">
+        <div class="diff-box wrong">
+          <div class="dt">Ta rédaction (incomplète)</div>
+          A = (2+√3)(√3−5)<br>
+          = 2√3 − 10 + √3² − 5√3<br>
+          <em>… suite non réduite</em>
+        </div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          A = (2+√3)(√3−5)<br>
+          = 2×√3 + 2×(−5) + √3×√3 + √3×(−5)<br>
+          = 2√3 − 10 + 3 − 5√3<br>
+          = <strong>−3√3 − 7</strong>
+        </div>
+      </div>
+      <div class="rule"><strong>Règle :</strong> Distribue <u>chaque terme</u> du 1er facteur sur <u>chaque terme</u> du 2e (4 multiplications). Pose √3×√3 = 3. Puis regroupe.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head err">❌ Erreur sur B — identité remarquable non citée</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong">
+          <div class="dt">Ta rédaction</div>
+          B = (√3+1)(√3−1)<br>
+          = √3²−√3+√3−1<br>
+          = √3²−1 <em>suite NR</em>
+        </div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          B = (√3+1)(√3−1)<br>
+          <em>Id. rem. : (a+b)(a−b) = a²−b²</em><br>
+          avec a = √3, b = 1<br>
+          = (√3)² − 1² = 3 − 1 = <strong>2</strong>
+        </div>
+      </div>
+      <div class="rule"><strong>À retenir :</strong> Dès que tu vois (a+b)(a−b), écris directement = a²−b² et précise quelle identité tu utilises.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head err">❌ Erreurs sur C et D — identités (a+b)² et (a−b)²</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong">
+          <div class="dt">Ta rédaction (C)</div>
+          C = √5²+2√5+2√5+4<br>
+          <em>mauvais regroupement</em>
+        </div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue (C)</div>
+          C = (√5+2)²<br>
+          <em>Id. rem. : (a+b)² = a²+2ab+b²</em><br>
+          avec a=√5, b=2<br>
+          = 5 + 4√5 + 4 = <strong>9 + 4√5</strong>
+        </div>
+      </div>
+      <div class="diff" style="margin-top:0.7rem">
+        <div class="diff-box wrong">
+          <div class="dt">Ta rédaction (D)</div>
+          = (2√2)²−2×2√2×1+1<br>
+          <em>erreur de signe + suite NR</em>
+        </div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue (D)</div>
+          D = (2√2−1)²<br>
+          <em>Id. rem. : (a−b)² = a²−2ab+b²</em><br>
+          = 4×2 − 4√2 + 1 = <strong>9 − 4√2</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head tip">💡 Les 3 identités remarquables — à coller dans ta tête</div>
+    <div class="card-body">
+      <div class="rule" style="text-align:center;font-size:1.05rem;font-family:'Cormorant Garamond',serif;line-height:2">
+        <strong>(a+b)² = a² + 2ab + b²</strong><br>
+        <strong>(a−b)² = a² − 2ab + b²</strong><br>
+        <strong>(a+b)(a−b) = a² − b²</strong>
+      </div>
+      <p style="margin-top:0.6rem;font-size:0.9rem">Pour chaque exercice : <strong>1)</strong> Identifie a et b. <strong>2)</strong> Écris le nom de l'identité. <strong>3)</strong> Remplace. <strong>4)</strong> Simplifie jusqu'au résultat irréductible.</p>
+    </div>
+  </div>
+
+  <!-- PARTIE II -->
+  <div class="section-title"><span class="num">II</span> Démontrer qu'un quadrilatère est un parallélogramme</div>
+
+  <div class="card">
+    <div class="card-head err">❌ Ton raisonnement pour BCEF était incorrect</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong">
+          <div class="dt">Ce que tu as écrit</div>
+          <span class="vec">CE</span> = <span class="vec">BF</span> car E image de C et F image de B.<br>
+          Donc <span class="vec">CB</span> = <span class="vec">EF</span> → BCEF parallélogramme.<br>
+          <em>❌ Raisonnement non valide</em>
+        </div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          E image de C par translation <span class="vec">AC</span> → <strong><span class="vec">CE</span> = <span class="vec">AC</span></strong><br>
+          F image de B par translation <span class="vec">AC</span> → <strong><span class="vec">BF</span> = <span class="vec">AC</span></strong><br>
+          Ainsi <strong><span class="vec">CE</span> = <span class="vec">BF</span></strong><br>
+          → [CE] ∥ [BF] et CE = BF<br>
+          → <strong>BCEF est un parallélogramme</strong> ✔
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head ok">✅ Modèle universel pour prouver un parallélogramme</div>
+    <div class="card-body">
+      <div class="rule">
+        <strong>Structure toujours identique :</strong><br><br>
+        1. Exprimer deux vecteurs à l'aide des données (translations, symétriques…)<br>
+        2. Conclure que ces deux vecteurs sont <strong>égaux</strong><br>
+        3. Écrire : « [XY] et [ZW] sont parallèles et de même longueur, donc XYZW est un parallélogramme. »
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTIE III -->
+  <div class="section-title"><span class="num">III</span> Relation de Chasles</div>
+
+  <div class="card">
+    <div class="card-head err">❌ Chasles mal appliqué (ex IV.2)</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong">
+          <div class="dt">Ta réponse</div>
+          <span class="vec">KM</span> + <span class="vec">LK</span> = ? <em>(pas simplifié)</em>
+        </div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          <span class="vec">KM</span> + <span class="vec">LK</span> = <span class="vec">LK</span> + <span class="vec">KM</span><br>
+          <em>(commutativité)</em><br>
+          = <strong><span class="vec">LM</span></strong><br>
+          <em>par la relation de Chasles : <span class="vec">LK</span>+<span class="vec">KM</span>=<span class="vec">LM</span></em>
+        </div>
+      </div>
+      <div class="rule"><strong>Relation de Chasles :</strong> <span class="vec">XY</span> + <span class="vec">YZ</span> = <span class="vec">XZ</span> — la lettre du milieu (Y) doit être la <u>même</u> dans les deux vecteurs. Si non → réordonne d'abord.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head ok">✅ Méthode pas à pas — Chasles</div>
+    <div class="card-body">
+      <ul class="checklist">
+        <li>Je regarde la <strong>lettre du milieu</strong> : elle doit être identique dans les deux vecteurs.</li>
+        <li>Si besoin, je <strong>réordonne</strong> les vecteurs (la somme est commutative).</li>
+        <li>Je remplace : <span class="vec">XY</span> + <span class="vec">YZ</span> = <strong><span class="vec">XZ</span></strong>.</li>
+        <li>Si j'ai un signe −, j'inverse : −<span class="vec">YX</span> = <span class="vec">XY</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PARTIE AUTO -->
+  <div class="section-title"><span class="num">Auto</span> Automatismes — erreurs de rédaction</div>
+
+  <div class="card">
+    <div class="card-head err">❌ Q1 : prix après réduction −15 %</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong"><div class="dt">Ta réponse</div>49,05 € <em>(calcul erroné)</em></div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          Nouveau prix = 327 × (1 − 0,15)<br>
+          = 327 × 0,85 = <strong>277,95 €</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head err">❌ Q2 : taux global (+10 % puis −10 %)</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong"><div class="dt">Ta réponse</div>Tu as conclu +1 % au lieu de −1 %</div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          CM = 1,1 × 0,9 = 0,99<br>
+          t = (0,99 − 1) × 100 = <strong>−1 %</strong><br>
+          Le prix a diminué de 1 %.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head err">❌ Q6 : solutions de f(x) = −5</div>
+    <div class="card-body">
+      <div class="diff">
+        <div class="diff-box wrong"><div class="dt">Ta réponse</div>−2 et 8,5 (incomplet — 2 points au lieu de 3)</div>
+        <div class="diff-box right">
+          <div class="dt">Rédaction attendue</div>
+          D'après la lecture graphique :<br>
+          x ≈ <strong>−5</strong>, x ≈ <strong>2,4</strong> et x ≈ <strong>7,1</strong><br>
+          L'ensemble des solutions est <strong>{−5 ; 2,4 ; 7,1}</strong>.
+        </div>
+      </div>
+      <div class="rule">Méthode : trace la droite horizontale y = −5, repère <u>tous</u> les points d'intersection avec la courbe.</div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="section-title"><span class="num">✓</span> Checklist avant de rendre ta copie</div>
+
+  <div class="card">
+    <div class="card-head tip">🗂 À vérifier systématiquement</div>
+    <div class="card-body">
+      <ul class="checklist">
+        <li>J'ai nommé l'identité remarquable utilisée (ou la propriété).</li>
+        <li>J'ai posé toutes les étapes intermédiaires, même les plus simples.</li>
+        <li>Mes calculs sont réduits jusqu'au résultat <strong>irréductible</strong>.</li>
+        <li>Ma conclusion est une phrase complète (« Donc … est un parallélogramme car … »).</li>
+        <li>Pour les lectures graphiques, j'ai vérifié <em>tous</em> les points d'intersection.</li>
+        <li>Pour un taux d'évolution, j'écris le CM, puis le taux, puis une conclusion en mots.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <div style="width:20px;height:20px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.62rem;font-weight:700;">S</div>
+      Sawabia Éducation · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ffceef8eeede6eea1eaebfaeceefbe6e0e1cfe8e2eee6e3a1ece0e2">[email&#160;protected]</a> · SIRET : 100

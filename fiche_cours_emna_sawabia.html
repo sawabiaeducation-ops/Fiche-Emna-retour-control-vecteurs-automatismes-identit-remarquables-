@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches de cours – Emna DRAME – Sawabia Éducation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #fdf0f7;
+  --paper:     #ffffff;
+  --teal:      #3d9090;
+  --teal-dark: #2d7070;
+  --teal-light:#e8f5f5;
+  --green:     #4aaa6a;
+  --green-light:#e8f7ee;
+  --pink:      #e87aaa;
+  --pink-light:#fde8f3;
+  --text:      #2a3a3a;
+  --muted:     #7a9898;
+  --border:    #c8e0e0;
+  --line:      #e0eeee;
+  --grad: linear-gradient(135deg, #4aaa6a 0%, #3d9090 50%, #3d78b0 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.7;
+  padding: 2rem 1rem 5rem;
+}
+
+.page { max-width: 820px; margin: 0 auto; }
+
+/* ── BRANDING ── */
+.brand-bar {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 0.9rem 1.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(61,144,144,0.08);
+  flex-wrap: wrap;
+}
+.brand-left { display: flex; align-items: center; gap: 0.8rem; }
+.logo-circle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.logo-circle svg { width: 30px; height: 30px; }
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.brand-sub {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 0.05rem;
+}
+.brand-right {
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.brand-right strong { color: var(--teal-dark); }
+
+/* ── NAV ── */
+nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+  flex-wrap: wrap;
+}
+nav button {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+nav button:hover { border-color: var(--teal); color: var(--teal); }
+nav button.active {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(61,144,144,0.25);
+}
+
+/* ── SECTIONS ── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ── SHEET HEADER ── */
+.sheet-header {
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 1.3rem 1.5rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 12px rgba(61,144,144,0.06);
+}
+.sheet-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--teal-dark);
+  line-height: 1.1;
+}
+.sheet-header .ch {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.badge {
+  background: var(--teal-light);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--teal);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(61,144,144,0.06);
+  animation: fadeUp 0.3s ease both;
+}
+.card:nth-child(2){ animation-delay:.04s }
+.card:nth-child(3){ animation-delay:.08s }
+.card:nth-child(4){ animation-delay:.12s }
+.card:nth-child(5){ animation-delay:.16s }
+.card:nth-child(6){ animation-delay:.20s }
+.card:nth-child(7){ animation-delay:.24s }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(8px) }
+  to   { opacity:1; transform:translateY(0) }
+}
+
+.card-head {
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+.card-head.teal   { background: var(--teal-light);  color: var(--teal-dark); }
+.card-head.green  { background: var(--green-light);  color: #2d7a4a; }
+.card-head.pink   { background: var(--pink-light);   color: #b04070; }
+.card-head.amber  { background: #fff8ee; color: #a06010; border-bottom-color: #f5e0c0; }
+.card-head.muted  { background: var(--line); color: var(--muted); }
+
+.card-body { padding: 1rem 1.2rem; }
+.card-body p + p { margin-top: 0.5rem; }
+
+/* ── FORMULA ── */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.7rem;
+  margin: 0.7rem 0;
+}
+.fc {
+  background: var(--teal-light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+}
+.fc .fc-l {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.fc .fc-f {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--teal-dark);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.fc.green-fc { background: var(--green-light); }
+.fc.green-fc .fc-f { color: #2d7a4a; }
+.fc.pink-fc { background: var(--pink-light); }
+.fc.pink-fc .fc-f { color: #b04070; }
+.fc.amber-fc { background: #fff8ee; }
+.fc.amber-fc .fc-f { color: #a06010; }
+
+/* ── EXAMPLE ── */
+.ex {
+  border-left: 3px solid var(--green);
+  background: var(--green-light);
+  border-radius: 0 8px 8px 0;
+  padding: 0.75rem 1rem;
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+}
+.ex .ex-l {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #2d7a4a;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.ex.teal-ex { border-left-color: var(--teal); background: var(--teal-light); }
+.ex.teal-ex .ex-l { color: var(--teal-dark); }
+.ex.pink-ex { border-left-color: var(--pink); background: var(--pink-light); }
+.ex.pink-ex .ex-l { color: #b04070; }
+.ex.amber-ex { border-left-color: #e0a020; background: #fff8ee; }
+.ex.amber-ex .ex-l { color: #a06010; }
+
+/* ── DIFF ── */
+.diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin: 0.6rem 0;
+}
+.diff-box { border-radius: 8px; padding: 0.7rem 0.9rem; font-size: 0.88rem; }
+.diff-box .dt { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.3rem; }
+.diff-box.wrong { background: var(--pink-light); border: 1px solid #f0b8d8; }
+.diff-box.wrong .dt { color: #b04070; }
+.diff-box.right { background: var(--green-light); border: 1px solid #b0dfc0; }
+.diff-box.right .dt { color: #2d7a4a; }
+
+/* ── WARN / TIP ── */
+.warn {
+  background: var(--pink-light);
+  border: 1px solid #f0b8d8;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin: 0.6rem 0;
+  font-size: 0.88rem;
+  color: #8a2050;
+  display: flex; gap: 0.5rem;
+}
+.warn::before { content: '⚠️'; flex-shrink:0; }
+.tip {
+  background: var(--teal-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin: 0.6rem 0;
+  font-size: 0.88rem;
+  color: var(--teal-dark);
+  display: flex; gap: 0.5rem;
+}
+.tip::before { content: '💡'; flex-shrink:0; }
+
+/* ── STEPS ── */
+.steps { list-style: none; margin: 0.5rem 0; }
+.steps li {
+  padding: 0.4rem 0 0.4rem 2.1rem;
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.steps li:last-child { border-bottom: none; }
+.steps li::before {
+  content: attr(data-n);
+  position: absolute; left: 0;
+  background: var(--grad);
+  color: #fff;
+  font-size: 0.7rem; font-weight: 700;
+  width: 1.45rem; height: 1.45rem;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  top: 0.45rem;
+}
+
+/* ── SUBSECTION ── */
+h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--teal-dark);
+  margin: 1.5rem 0 0.7rem;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--pink);
+}
+
+/* ── TABLE ── */
+table { width:100%; border-collapse:collapse; margin:0.6rem 0; font-size:0.88rem; }
+th {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+td { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td:first-child { color: var(--teal-dark); font-weight: 700; }
+
+/* ── COLS ── */
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.6rem 0; }
+@media(max-width:560px){ .cols2{ grid-template-columns:1fr; } }
+
+/* ── SEP ── */
+.sep { height:1px; background:var(--line); margin:1.2rem 0; }
+
+/* ── SCHEMA ── */
+.schema-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 0.7rem 0;
+  display: flex; justify-content: center;
+}
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; }
+.checklist li { padding: 0.3rem 0 0.3rem 1.8rem; position: relative; font-size: 0.9rem; }
+.checklist li::before { content:'☐'; position:absolute; left:0; color:var(--teal); font-size:1.1rem; top:0.2rem; }
+
+
+/* ── VECTEUR : flèche au-dessus ── */
+.vec {
+  display: inline-block;
+  position: relative;
+  padding-top: 0.55em;
+  font-style: normal;
+}
+.vec::before {
+  content: '';
+  position: absolute;
+  top: 0.05em;
+  left: 0;
+  right: 0;
+  height: 0.45em;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8' preserveAspectRatio='none'%3E%3Cline x1='0' y1='5' x2='17' y2='5' stroke='currentColor' stroke-width='1.4'/%3E%3Cpolygon points='13%2C2 20%2C5 13%2C8' fill='currentColor'/%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background:white; padding:0; font-size:12px; }
+  nav, .brand-bar { display:none; }
+  .section { display:block !important; page-break-before:always; }
+  .section:first-of-type { page-break-before:avoid; }
+  :root { --bg:#fff; --paper:#fff; --teal:#2d7070; --teal-dark:#1a5050; --teal-light:#e8f5f5; --green:#3a8050; --green-light:#e8f7ee; --pink:#c06090; --pink-light:#fde8f3; --border:#bdd; --line:#dee; --text:#111; --muted:#555; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- BRANDING -->
+  <div class="brand-bar">
+    <div class="brand-left">
+      <div class="logo-circle">
+        <!-- Sawabia logo SVG inline (brain in pot) -->
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 58 C40 58 28 52 28 40 C28 30 34 24 40 24 C46 24 52 30 52 40 C52 52 40 58 40 58Z" stroke="#3d9090" stroke-width="2.5" fill="none"/>
+          <ellipse cx="36" cy="34" rx="7" ry="8" stroke="#4aaa6a" stroke-width="2" fill="none"/>
+          <ellipse cx="44" cy="34" rx="7" ry="8" stroke="#4aaa6a" stroke-width="2" fill="none"/>
+          <line x1="40" y1="32" x2="40" y2="58" stroke="#3d9090" stroke-width="2"/>
+          <path d="M34 56 Q40 60 46 56" stroke="#3d9090" stroke-width="2" fill="none"/>
+          <rect x="33" y="60" width="14" height="8" rx="2" stroke="#3d78b0" stroke-width="2" fill="none"/>
+          <path d="M31 60 L33 60 M49 60 L47 60" stroke="#3d78b0" stroke-width="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Sawabia Éducation</div>
+        <div class="brand-sub">Orthopédagogie · Sarah Maâzouzi</div>
+      </div>
+    </div>
+    <div class="brand-right">
+      <strong>Emna DRAME</strong><br>
+      2<sup>nde</sup> 2 · Fiches de cours Mathématiques
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <button class="active" onclick="show('vecteurs',this)">① Vecteurs</button>
+    <button onclick="show('calcul',this)">② Calcul littéral</button>
+    <button onclick="show('auto',this)">③ Automatismes</button>
+  </nav>
+
+  <!-- ══════════════════════════
+       VECTEURS
+  ══════════════════════════ -->
+  <div id="vecteurs" class="section active">
+
+    <div class="sheet-header">
+      <div>
+        <div class="ch">Chapitre 1</div>
+        <h2>Les Vecteurs</h2>
+      </div>
+      <div class="badge">2nde – Programme officiel</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head teal">📐 Définition – Qu'est-ce qu'un vecteur ?</div>
+      <div class="card-body">
+        <p>Un <strong>vecteur</strong> est défini par <strong>trois caractéristiques</strong> :</p>
+        <div class="formula-grid" style="margin-top:0.6rem">
+          <div class="fc"><div class="fc-l">Direction</div><div class="fc-f">La droite qui le porte</div></div>
+          <div class="fc"><div class="fc-l">Sens</div><div class="fc-f">La pointe de la flèche</div></div>
+          <div class="fc"><div class="fc-l">Norme (longueur)</div><div class="fc-f">‖<span class="vec">AB</span>‖</div></div>
+          <div class="fc amber-fc"><div class="fc-l">Notation</div><div class="fc-f"><span class="vec">AB</span> &nbsp;ou&nbsp; <span class="vec">u</span></div></div>
+        </div>
+        <div class="schema-wrap">
+          <svg width="300" height="80" viewBox="0 0 300 80">
+            <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#3d9090"/></marker></defs>
+            <line x1="40" y1="42" x2="240" y2="42" stroke="#3d9090" stroke-width="2.5" marker-end="url(#a1)"/>
+            <circle cx="40" cy="42" r="4" fill="#3d9090"/>
+            <circle cx="240" cy="42" r="4" fill="#3d9090"/>
+            <text x="28" y="62" fill="#7a9898" font-size="13" font-family="Nunito">A</text>
+            <text x="240" y="62" fill="#7a9898" font-size="13" font-family="Nunito">B</text>
+            <text x="128" y="30" fill="#3d9090" font-size="16" font-family="Cormorant Garamond">AB→</text>
+            <text x="60" y="28" fill="#7a9898" font-size="10">‹———— norme ————›</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head green">✅ Vecteurs égaux</div>
+      <div class="card-body">
+        <p>Deux vecteurs sont <strong>égaux</strong> s'ils ont la <strong>même direction, le même sens et la même norme</strong>.</p>
+        <p style="margin-top:0.5rem">On note <strong><span class="vec">AB</span> = <span class="vec">CD</span></strong> si ABDC est un parallélogramme.</p>
+        <div class="schema-wrap">
+          <svg width="300" height="100" viewBox="0 0 300 100">
+            <defs>
+              <marker id="a2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#4aaa6a"/></marker>
+              <marker id="a3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#4aaa6a"/></marker>
+            </defs>
+            <line x1="30" y1="35" x2="160" y2="35" stroke="#4aaa6a" stroke-width="2.5" marker-end="url(#a2)"/>
+            <line x1="60" y1="75" x2="190" y2="75" stroke="#4aaa6a" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#a3)"/>
+            <text x="17" y="32" fill="#7a9898" font-size="12">A</text><text x="160" y="32" fill="#7a9898" font-size="12">B</text>
+            <text x="46" y="92" fill="#7a9898" font-size="12">C</text><text x="190" y="92" fill="#7a9898" font-size="12">D</text>
+            <text x="75" y="22" fill="#2d7a4a" font-size="13">AB→ = CD→ ✓</text>
+          </svg>
+        </div>
+        <div class="warn">Le <strong>vecteur nul <span class="vec">0</span></strong> est le seul sans direction ni sens. <span class="vec">AA</span> = <span class="vec">0</span> pour tout point A.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head amber">↗ Translation de vecteur <span class="vec">u</span></div>
+      <div class="card-body">
+        <p>La <strong>translation de vecteur <span class="vec">u</span></strong> fait correspondre à tout point M un point M' tel que <strong><span class="vec">MM'</span> = <span class="vec">u</span></strong>. M' est l'<em>image</em> de M.</p>
+        <div class="ex amber-ex">
+          <div class="ex-l">Exemple</div>
+          Si E est l'image de C par la translation de vecteur <span class="vec">AC</span>, alors <strong><span class="vec">CE</span> = <span class="vec">AC</span></strong>.
+        </div>
+        <div class="tip">Pour construire l'image d'un point : reproduis le vecteur (même direction, même sens, même longueur) depuis ce point.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head pink">⭐ Relation de Chasles</div>
+      <div class="card-body">
+        <div class="fc pink-fc" style="margin-bottom:0.8rem;text-align:center;padding:1rem">
+          <div class="fc-l">Relation de Chasles</div>
+          <div class="fc-f" style="font-size:1.5rem"><span class="vec">AB</span> + <span class="vec">BC</span> = <span class="vec">AC</span></div>
+        </div>
+        <p>La <strong>lettre du milieu</strong> (ici B) doit être <em>identique</em> dans les deux vecteurs.</p>
+        <div class="sep"></div>
+        <ol class="steps">
+          <li data-n="1">Repère les points de départ et d'arrivée du vecteur cherché.</li>
+          <li data-n="2">Vérifie que la <strong>lettre du milieu est identique</strong> dans les deux vecteurs. Sinon → réordonne.</li>
+          <li data-n="3">Applique : <span class="vec">XY</span> + <span class="vec">YZ</span> = <strong><span class="vec">XZ</span></strong></li>
+          <li data-n="4">Si un vecteur a un signe −, inverse-le : −<span class="vec">YX</span> = <span class="vec">XY</span></li>
+        </ol>
+        <div class="cols2" style="margin-top:0.8rem">
+          <div class="ex">
+            <div class="ex-l">✓ Exemple réussi</div>
+            <span class="vec">GF</span> + <span class="vec">FE</span><br>
+            Lettre commune : <strong>F</strong> ✓<br>
+            → = <strong><span class="vec">GE</span></strong>
+          </div>
+          <div class="ex pink-ex">
+            <div class="ex-l">⚠ Piège fréquent</div>
+            <span class="vec">KM</span> + <span class="vec">LK</span> → lettres différentes !<br>
+            Réordonne : <span class="vec">LK</span> + <span class="vec">KM</span><br>
+            → = <strong><span class="vec">LM</span></strong>
+          </div>
+        </div>
+        <div class="tip"><span class="vec">WV</span> + <span class="vec">VW</span> = <strong><span class="vec">0</span></strong> — deux vecteurs opposés s'annulent toujours.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head teal">➕ Somme de vecteurs</div>
+      <div class="card-body">
+        <p>Pour additionner <span class="vec">u</span> + <span class="vec">v</span> : place-les <strong>bout à bout</strong>. La somme est la flèche qui va du début du 1er à la fin du 2e.</p>
+        <div class="schema-wrap">
+          <svg width="320" height="120" viewBox="0 0 320 120">
+            <defs>
+              <marker id="b1" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#3d9090"/></marker>
+              <marker id="b2" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#4aaa6a"/></marker>
+              <marker id="b3" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#e87aaa"/></marker>
+            </defs>
+            <line x1="30" y1="80" x2="160" y2="80" stroke="#3d9090" stroke-width="2.5" marker-end="url(#b1)"/>
+            <line x1="160" y1="80" x2="240" y2="30" stroke="#4aaa6a" stroke-width="2.5" marker-end="url(#b2)"/>
+            <line x1="30" y1="80" x2="240" y2="30" stroke="#e87aaa" stroke-width="2.5" stroke-dasharray="6,3" marker-end="url(#b3)"/>
+            <text x="88" y="98" fill="#3d9090" font-size="14" font-family="Cormorant Garamond">u→</text>
+            <text x="205" y="62" fill="#4aaa6a" font-size="14" font-family="Cormorant Garamond">v→</text>
+            <text x="100" y="45" fill="#e87aaa" font-size="13" font-family="Cormorant Garamond">u→ + v→ (diagonale)</text>
+            <text x="16" y="96" fill="#7a9898" font-size="11">A</text>
+            <text x="160" y="96" fill="#7a9898" font-size="11">B</text>
+            <text x="242" y="28" fill="#7a9898" font-size="11">C</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head green">📝 Démontrer qu'un quadrilatère est un parallélogramme</div>
+      <div class="card-body">
+        <p>ABCD est un parallélogramme <strong>⟺</strong> <strong><span class="vec">AB</span> = <span class="vec">DC</span></strong></p>
+        <div class="ex teal-ex" style="margin-top:0.8rem">
+          <div class="ex-l">Modèle de rédaction complète à recopier</div>
+          <em>Contexte : E image de C, F image de B, toutes deux par translation de vecteur <span class="vec">AC</span></em><br><br>
+          E est l'image de C par la translation de vecteur <span class="vec">AC</span>, donc <strong><span class="vec">CE</span> = <span class="vec">AC</span></strong>.<br>
+          F est l'image de B par la translation de vecteur <span class="vec">AC</span>, donc <strong><span class="vec">BF</span> = <span class="vec">AC</span></strong>.<br><br>
+          Ainsi, <strong><span class="vec">CE</span> = <span class="vec">BF</span></strong>.<br>
+          Les vecteurs <span class="vec">CE</span> et <span class="vec">BF</span> sont égaux, donc [CE] et [BF] sont <strong>parallèles et de même longueur</strong>.<br>
+          <strong>Conclusion : BCEF est un parallélogramme.</strong>
+        </div>
+        <div class="warn">Ne pas dire « les vecteurs opposés sont égaux ». Il faut conclure sur les <strong>côtés</strong> : parallèles et de même longueur.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head muted">± Vecteur opposé et vecteur nul</div>
+      <div class="card-body">
+        <table>
+          <tr><th>Notation</th><th>Signification</th><th>Exemple</th></tr>
+          <tr><td>−<span class="vec">AB</span></td><td>Même norme, même direction, sens opposé</td><td>−<span class="vec">AB</span> = <span class="vec">BA</span></td></tr>
+          <tr><td><span class="vec">0</span></td><td>Vecteur nul : <span class="vec">AA</span> pour tout A</td><td><span class="vec">AB</span> + <span class="vec">BA</span> = <span class="vec">0</span></td></tr>
+          <tr><td><span class="vec">AB</span> − <span class="vec">CD</span></td><td>= <span class="vec">AB</span> + <span class="vec">DC</span></td><td><span class="vec">AC</span> − <span class="vec">BC</span> = <span class="vec">AC</span> + <span class="vec">CB</span> = <span class="vec">AB</span></td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════
+       CALCUL LITTÉRAL
+  ══════════════════════════ -->
+  <div id="calcul" class="section">
+    <div class="sheet-header">
+      <div>
+        <div class="ch">Chapitre 2</div>
+        <h2>Calcul littéral &amp; Identités remarquables</h2>
+      </div>
+      <div class="badge">2nde – Programme officiel</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head amber">⭐ Les 3 identités remarquables — à mémoriser</div>
+      <div class="card-body">
+        <div class="formula-grid">
+          <div class="fc amber-fc">
+            <div class="fc-l">(a + b)²</div>
+            <div class="fc-f">a² + 2ab + b²</div>
+          </div>
+          <div class="fc amber-fc">
+            <div class="fc-l">(a − b)²</div>
+            <div class="fc-f">a² − 2ab + b²</div>
+          </div>
+          <div class="fc green-fc" style="grid-column:span 2">
+            <div class="fc-l">(a + b)(a − b) — différence de carrés</div>
+            <div class="fc-f" style="font-size:1.4rem">a² − b²</div>
+          </div>
+        </div>
+        <div class="tip">Pour reconnaître (a+b)(a−b) : les deux facteurs sont identiques sauf le signe du milieu.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head teal">🔢 Méthode : Développer et réduire</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li data-n="1"><strong>Identifie</strong> si l'expression correspond à une identité remarquable (IR). Si oui → nomme a et b.</li>
+          <li data-n="2"><strong>Écris le nom</strong> de l'IR utilisée (exigé par la prof !).</li>
+          <li data-n="3"><strong>Pose</strong> chaque étape intermédiaire : remplace a et b.</li>
+          <li data-n="4"><strong>Simplifie</strong> : regroupe les termes entiers d'un côté, les termes avec √ de l'autre.</li>
+          <li data-n="5"><strong>Vérifie</strong> que le résultat est irréductible.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Exemples détaillés (ton contrôle)</h3>
+
+    <div class="card">
+      <div class="card-head teal">A = (2 + √3)(√3 − 5) — Distributivité double</div>
+      <div class="card-body">
+        <p style="color:var(--muted);font-size:0.85rem;margin-bottom:0.6rem">Pas d'identité remarquable ici → distribue chaque terme (4 produits).</p>
+        <div class="ex teal-ex">
+          <div class="ex-l">Rédaction complète attendue</div>
+          A = (2 + √3)(√3 − 5)<br>
+          &nbsp;&nbsp;= 2×√3 + 2×(−5) + √3×√3 + √3×(−5)<br>
+          &nbsp;&nbsp;= 2√3 − 10 + 3 − 5√3<br>
+          &nbsp;&nbsp;= (2−5)√3 + (−10+3)<br>
+          &nbsp;&nbsp;= <strong>−3√3 − 7</strong>
+        </div>
+        <div class="warn">√3 × √3 = (√3)² = <strong>3</strong>. Pas √6 !</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head green">B = (√3 + 1)(√3 − 1) — Différence de carrés</div>
+      <div class="card-body">
+        <div class="ex">
+          <div class="ex-l">Rédaction complète attendue</div>
+          B = (√3 + 1)(√3 − 1)<br>
+          <em>Identité remarquable : (a+b)(a−b) = a²−b², avec a = √3 et b = 1</em><br>
+          &nbsp;&nbsp;= (√3)² − 1²<br>
+          &nbsp;&nbsp;= 3 − 1<br>
+          &nbsp;&nbsp;= <strong>2</strong>
+        </div>
+        <div class="tip">Tu n'as pas besoin de développer terme à terme si tu reconnais l'IR — mais tu dois l'écrire explicitement.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head amber">C = (√5 + 2)² — Carré d'une somme</div>
+      <div class="card-body">
+        <div class="ex amber-ex">
+          <div class="ex-l">Rédaction complète attendue</div>
+          C = (√5 + 2)²<br>
+          <em>Identité remarquable : (a+b)² = a²+2ab+b², avec a = √5 et b = 2</em><br>
+          &nbsp;&nbsp;= (√5)² + 2×√5×2 + 2²<br>
+          &nbsp;&nbsp;= 5 + 4√5 + 4<br>
+          &nbsp;&nbsp;= <strong>9 + 4√5</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head pink">D = (2√2 − 1)² — Carré d'une différence</div>
+      <div class="card-body">
+        <div class="ex pink-ex">
+          <div class="ex-l">Rédaction complète attendue</div>
+          D = (2√2 − 1)²<br>
+          <em>Identité remarquable : (a−b)² = a²−2ab+b², avec a = 2√2 et b = 1</em><br>
+          &nbsp;&nbsp;= (2√2)² − 2×(2√2)×1 + 1²<br>
+          &nbsp;&nbsp;= 4×2 − 4√2 + 1<br>
+          &nbsp;&nbsp;= 8 − 4√2 + 1<br>
+          &nbsp;&nbsp;= <strong>9 − 4√2</strong>
+        </div>
+        <div class="warn">(2√2)² = 4×2 = 8, <strong>pas</strong> 4√2. Pense à carrer le coefficient ET le radical séparément.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head teal">√ Règles de calcul avec les radicaux</div>
+      <div class="card-body">
+        <table>
+          <tr><th>Règle</th><th>Formule</th><th>Exemple</th></tr>
+          <tr><td>Produit</td><td>√a × √b = √(ab)</td><td>√3 × √5 = √15</td></tr>
+          <tr><td>Carré d'un radical</td><td>(√a)² = a</td><td>(√3)² = 3</td></tr>
+          <tr><td>Coefficient au carré</td><td>(k√a)² = k²×a</td><td>(2√2)² = 4×2 = 8</td></tr>
+          <tr><td>Simplification</td><td>√(a²×b) = a√b</td><td>√12 = 2√3</td></tr>
+          <tr><td>Factorisation</td><td>k√a ± j√a = (k±j)√a</td><td>2√3 + 5√3 = 7√3</td></tr>
+        </table>
+        <div class="warn">On NE peut PAS simplifier √a + √b. Par exemple : √3 + √5 ≠ √8.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════
+       AUTOMATISMES
+  ══════════════════════════ -->
+  <div id="auto" class="section">
+    <div class="sheet-header">
+      <div>
+        <div class="ch">Chapitre 3</div>
+        <h2>Automatismes</h2>
+      </div>
+      <div class="badge">Taux · Fonctions · Lecture graphique</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head teal">📊 Taux d'évolution — formules clés</div>
+      <div class="card-body">
+        <div class="formula-grid">
+          <div class="fc"><div class="fc-l">Taux d'évolution</div><div class="fc-f" style="font-size:0.95rem">t = (V<sub>fin</sub> − V<sub>ini</sub>) / V<sub>ini</sub></div></div>
+          <div class="fc"><div class="fc-l">Coefficient multiplicateur</div><div class="fc-f" style="font-size:0.95rem">CM = 1 + t</div></div>
+          <div class="fc green-fc"><div class="fc-l">Hausse de p %</div><div class="fc-f">CM = 1 + p/100</div></div>
+          <div class="fc pink-fc"><div class="fc-l">Baisse de p %</div><div class="fc-f">CM = 1 − p/100</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head amber">🔗 Taux d'évolution global (successions)</div>
+      <div class="card-body">
+        <ol class="steps">
+          <li data-n="1">Calcule CM₁ et CM₂ pour chaque évolution.</li>
+          <li data-n="2">CM global = CM₁ × CM₂</li>
+          <li data-n="3">Taux global = (CM global − 1) × 100 (en %)</li>
+          <li data-n="4">Si taux > 0 → hausse. Si taux &lt; 0 → baisse.</li>
+        </ol>
+        <div class="cols2">
+          <div class="ex amber-ex">
+            <div class="ex-l">Exemple Q2 (ton contrôle)</div>
+            +10 % puis −10 %<br>
+            CM = 1,1 × 0,9 = <strong>0,99</strong><br>
+            t = (0,99 − 1) × 100 = <strong>−1 %</strong><br>
+            → Le prix a diminué de 1 %.
+          </div>
+          <div class="ex">
+            <div class="ex-l">Exemple Q3</div>
+            +25 % puis retour au niveau initial<br>
+            CM₁ = 1,25 → CM₂ = 1/1,25 = 0,8<br>
+            t = (0,8 − 1) × 100 = <strong>−20 %</strong>
+          </div>
+        </div>
+        <div class="warn">+10 % puis −10 % ≠ 0 %. Le résultat est toujours légèrement négatif car les bases changent.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head green">💶 Nouveau prix après réduction / augmentation</div>
+      <div class="card-body">
+        <div class="cols2">
+          <div class="fc green-fc"><div class="fc-l">Réduction de p %</div><div class="fc-f" style="font-size:0.95rem">Nouveau = Ancien × (1 − p/100)</div></div>
+          <div class="fc pink-fc"><div class="fc-l">Augmentation de p %</div><div class="fc-f" style="font-size:0.95rem">Nouveau = Ancien × (1 + p/100)</div></div>
+        </div>
+        <div class="ex" style="margin-top:0.7rem">
+          <div class="ex-l">Exemple Q1 (ton contrôle)</div>
+          327 € avec −15 %<br>
+          Nouveau prix = 327 × (1 − 0,15) = 327 × 0,85 = <strong>277,95 €</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head pink">📈 Lecture graphique d'une fonction</div>
+      <div class="card-body">
+        <table>
+          <tr><th>Question</th><th>Ce que tu fais</th><th>Ce que tu cherches</th></tr>
+          <tr><td>f(a) = ?</td><td>Repère x = a → monte verticalement jusqu'à la courbe</td><td>La valeur en y</td></tr>
+          <tr><td>Antécédents de b ?</td><td>Repère y = b → trace une droite horizontale → lis tous les croisements</td><td><strong>Tous</strong> les x correspondants</td></tr>
+          <tr><td>Solutions de f(x) = k</td><td>Droite y = k → liste tous les points d'intersection</td><td>Ensemble {x₁ ; x₂ ; …}</td></tr>
+        </table>
+        <div class="warn">Cherche <strong>tous</strong> les points d'intersection — une courbe peut croiser y = k en 1, 2 ou 3 points et plus !</div>
+        <div class="ex pink-ex">
+          <div class="ex-l">Ton erreur Q6</div>
+          Pour f(x) = −5, tu as écrit « −2 et 8,5 ». La courbe croise y = −5 en <strong>trois points</strong> :<br>
+          x ≈ −5, x ≈ 2,4 et x ≈ 7,1<br>
+          Rédaction attendue : <strong>L'ensemble des solutions est {−5 ; 2,4 ; 7,1}.</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head green">☐ Checklist avant de rendre</div>
+      <div class="card-body">
+        <ul class="checklist">
+          <li>J'ai nommé l'identité remarquable ou la propriété utilisée.</li>
+          <li>Toutes mes étapes intermédiaires sont écrites, même les plus simples.</li>
+          <li>Mon résultat est sous forme irréductible.</li>
+          <li>Mes démonstrations se terminent par une phrase de conclusion complète.</li>
+          <li>Pour chaque lecture graphique, j'ai repéré <strong>tous</strong> les points d'intersection.</li>
+          <li>Pour un taux d'évolution : CM → taux → conclusion en mots (hausse / baisse de x %).</li>
+          <li>Pour Chasles : la lettre du milieu est identique dans mes deux vecteurs.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /auto -->
+
+  <!-- FOOTER -->
+  <div style="margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <div style="width:22px;height:22px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.65rem;font-weight:700;">S</div>
+      <span style="font-size:0.75rem;color:var(--muted);">Sawabia Éducation · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6f1c0e180e0d060e410a0b1a0c0e1b0600012f08020e0603410c0002">[email&#160;protected]</a></span>
+    </div>
+    <span style="font-size:0.75rem;color:var(--muted);font-style:italic;">Emna DRAME · 2nde 2 · Bon courage ! 💚</span>
+  </div>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEac
